@@ -251,8 +251,8 @@ $tb_userpref = "userpref";
 /* you shouldn't have to change the following lines */
 
 // version
-$version = "1.2TS6";
-$cvs_version = '$Id: config.php, 20191103 https://github.com/mnalis/omail-admin$';
+$version = "1.2TS7";
+$cvs_version = '$Id: config.php, 20261229 https://github.com/mnalis/omail-admin$';
 
 // script URL
 $script_url = $_SERVER["PHP_SELF"];

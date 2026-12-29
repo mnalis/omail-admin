@@ -40,7 +40,7 @@ function html_login() {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_dom_ident"] = $txt_dom_ident[$_SESSION["lang"]];
     $templdata["txt_domain_or_email"] = $txt_domain_or_email[$_SESSION["lang"]];
     $templdata["txt_password_str"] = $txt_password_str[$_SESSION["lang"]];
@@ -54,12 +54,12 @@ function html_login() {
     while(list ($id, $tmplang) = myEach ($txt_langname) ) {
         if ($id != $_SESSION["lang"]) {
             $templdata[bla][$ii][id] = $id;
-            $templdata[bla][$ii][url] = $script_url . "?setlang=$id&" . SID;
+            $templdata[bla][$ii][url] = $script_url . "?setlang=$id&" . session_id();
             $templdata[bla][$ii][txt] = $tmplang;
             $templdata[bla][$ii][sel] = "";
         } else {
             $templdata[bla][$ii][id] = $id;
-            $templdata[bla][$ii][url] = $script_url . "?setlang=$id&" . SID;
+            $templdata[bla][$ii][url] = $script_url . "?setlang=$id&" . session_id();
             $templdata[bla][$ii][txt] = "<font color=\"red\">$tmplang</font>";
             $templdata[bla][$ii][sel] = "SELECTEd";
         }
@@ -135,39 +135,39 @@ function html_titlebar($title,$msg,$popup) {
     $array["msg"] = $msg;
 
     if ($popup) {
-        $array[buttonlabels][0][url] = $script_url . "?" . SID;
+        $array[buttonlabels][0][url] = $script_url . "?" . session_id();
         $array[buttonlabels][0][txt] = $txt_close[$_SESSION["lang"]];
         $array[buttonlabels][0][onClick] = 'onClick="return gO(this,true,true)"';
-        $array[buttonlabels][1][url] = $script_url . "?A=logout&" . SID;
+        $array[buttonlabels][1][url] = $script_url . "?A=logout&" . session_id();
         $array[buttonlabels][1][txt] = $txt_logout[$_SESSION["lang"]];
         $array[buttonlabels][1][onClick] = 'onClick="return gO(this,true)"';
-        $array[buttonlabels][2][url] = $script_url . "?A=help&" . SID;
+        $array[buttonlabels][2][url] = $script_url . "?A=help&" . session_id();
         $array[buttonlabels][2][txt] = $txt_help[$_SESSION["lang"]];
         $array[buttonlabels][2][onClick] = "onClick=\"oW(this,'pop2')\"";
     } elseif (isset($_REQUEST["A"]) && ($_REQUEST["A"] == "menu")) {
-        $array[buttonlabels][0][url] = $script_url . "?" . SID;
+        $array[buttonlabels][0][url] = $script_url . "?" . session_id();
         $array[buttonlabels][0][txt] = $txt_refresh_menu[$_SESSION["lang"]];
         $array[buttonlabels][0][onClick] = '';
-        $array[buttonlabels][1][url] = $script_url . "?A=logout&" . SID;
+        $array[buttonlabels][1][url] = $script_url . "?A=logout&" . session_id();
         $array[buttonlabels][1][txt] = $txt_logout[$_SESSION["lang"]];
         $array[buttonlabels][1][onClick] = '';
-        $array[buttonlabels][2][url] = $script_url . "?A=help&" . SID;
+        $array[buttonlabels][2][url] = $script_url . "?A=help&" . session_id();
         $array[buttonlabels][2][txt] = $txt_help[$_SESSION["lang"]];
         $array[buttonlabels][2][onClick] = "onClick=\"oW(this,'pop2')\"";
         if (!$hide_about_button) {
-            $array[buttonlabels][3][url] = $script_url . "?A=about&" . SID;
+            $array[buttonlabels][3][url] = $script_url . "?A=about&" . session_id();
             $array[buttonlabels][3][txt] = $txt_about[$_SESSION["lang"]];
             $array[buttonlabels][3][onClick] = "onClick=\"oW3(this,'pop2')\"";
         }
     } elseif (isset($_REQUEST["A"]) && (($_REQUEST["A"] == "login" || $_REQUEST["A"] == "" || $_REQUEST["A"] == "splash") && !$hide_about_button)) {
-        $array[buttonlabels][0][url] = $script_url . "?A=about&" . SID;
+        $array[buttonlabels][0][url] = $script_url . "?A=about&" . session_id();
         $array[buttonlabels][0][txt] = $txt_about[$_SESSION["lang"]];
         $array[buttonlabels][0][onClick] = "onClick=\"oW3(this,'pop2')\"";
-        $array[buttonlabels][1][url] = $script_url . "?A=help&" . SID;
+        $array[buttonlabels][1][url] = $script_url . "?A=help&" . session_id();
         $array[buttonlabels][1][txt] = $txt_help[$_SESSION["lang"]];
         $array[buttonlabels][1][onClick] = "onClick=\"oW(this,'pop2')\"";
     } elseif (isset($_REQUEST["A"]) && ($_REQUEST["A"] == "about" || $_REQUEST["A"] == "help")) {
-        $array[buttonlabels][0][url] = $script_url . "?" . SID;
+        $array[buttonlabels][0][url] = $script_url . "?" . session_id();
         $array[buttonlabels][0][txt] = $txt_close[$_SESSION["lang"]];
         $array[buttonlabels][0][onClick] = 'onClick="return gO(this,true,true)"';
     } else {
@@ -213,7 +213,7 @@ function html_userform($userinfo, $action, $mboxlist) {
     }
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo0;
     $templdata["domain"] = $_SESSION["domain"];
@@ -349,7 +349,7 @@ function html_quotaform($userinfo, $action) {
     // template = quotaform.temp - 23sep2k [om]
     // cleanup userinfo field, if containing SPAM settings
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo[0];
     $templdata["domain"] = $_SESSION["domain"];
@@ -430,7 +430,7 @@ function html_respform($userinfo, $respinfo, $status) {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo[0];
     $templdata["domain"] = $_SESSION["domain"];
@@ -464,7 +464,7 @@ function html_spamform($userinfo, $spamsetup) {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo[0];
     $templdata["domain"] = $_SESSION["domain"];
@@ -545,7 +545,7 @@ function html_delete_confirm($userinfo) {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo[0];
     $templdata["domain"] = $_SESSION["domain"];
@@ -564,7 +564,7 @@ function html_catchall_confirm($userinfo, $msg) {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["userinfo0"] = $userinfo[0];
     $templdata["domain"] = $_SESSION["domain"];
@@ -595,7 +595,7 @@ function html_catchall_create($msg, $mboxlist) {
     }
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["domain"] = $_SESSION["domain"];
 
@@ -617,7 +617,7 @@ function html_catchall_remove_confirm($msg) {
     include("strings.php");
 
     $templdata["script"] = $script_url;
-    $templdata["SID"] = SID;
+    $templdata["SID"] = session_id();
     $templdata["txt_username"] = $txt_username[$_SESSION["lang"]];
     $templdata["domain"] = $_SESSION["domain"];
 
@@ -692,10 +692,10 @@ function html_display_mailboxes($mboxlist, $arg_action, $arg_start=-1, $arg_howm
         $templdata["al_letter"] = $txt_any[$_SESSION["lang"]];
     }
 
-    $templdata["url_email"] = $script_url . "?A=menu&form_sort=username&" . SID;
-    $templdata["url_info"] = $script_url . "?A=menu&form_sort=info&" . SID;
-    $templdata["url_show_mb_letter"] = $script_url . "?A=menu&" . SID . "&new_mb_start=1&show_mb_letter=";
-    $templdata["url_show_al_letter"] = $script_url . "?A=menu&" . SID . "&new_al_start=1&show_al_letter=";
+    $templdata["url_email"] = $script_url . "?A=menu&form_sort=username&" . session_id();
+    $templdata["url_info"] = $script_url . "?A=menu&form_sort=info&" . session_id();
+    $templdata["url_show_mb_letter"] = $script_url . "?A=menu&" . session_id() . "&new_mb_start=1&show_mb_letter=";
+    $templdata["url_show_al_letter"] = $script_url . "?A=menu&" . session_id() . "&new_al_start=1&show_al_letter=";
 
     if ($arg_action != 2 && !(!$arg_action && $mtype == "alias")  && !($_SESSION["quota_on"] && !$_SESSION["quota_data"]["autoresp_support"])) {
         $templdata["ifdef_txt_responder"] = "<TH>" . $txt_responder[$_SESSION["lang"]] . "?</TH>";
@@ -769,10 +769,10 @@ function html_display_mailboxes($mboxlist, $arg_action, $arg_start=-1, $arg_howm
         $templdata["txt_next_off"] = $txt_next_off[$_SESSION["lang"]];
         $templdata["txt_last_off"] = $txt_last_off[$_SESSION["lang"]];
 
-        $templdata["url_first"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=1&" . SID;
-        $templdata["url_prev"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_prev&" . SID;
-        $templdata["url_next"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_next&" . SID;
-        $templdata["url_last"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_last&" . SID;
+        $templdata["url_first"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=1&" . session_id();
+        $templdata["url_prev"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_prev&" . session_id();
+        $templdata["url_next"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_next&" . session_id();
+        $templdata["url_last"] = $script_url . "?A=menu&new_" . $cur_letter . "_start=$cur_last&" . session_id();
 
         // hide buttons if necessary
         $all_hidden = 0;
@@ -885,15 +885,15 @@ function html_display_mailboxes($mboxlist, $arg_action, $arg_start=-1, $arg_howm
         if (in_array($username, $readonly_accounts_list)) {
             $templdata[obj][$ii]["actions"] = "&nbsp;&nbsp;-";
         } else {
-            $templdata[obj][$ii]["actions"] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=edit&U=" . $username . "&" . SID . "\" onClick=\"oW(this,'pop')\">" . $txt_edit[$_SESSION["lang"]] . "</a>&nbsp;"; // action
+            $templdata[obj][$ii]["actions"] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=edit&U=" . $username . "&" . session_id() . "\" onClick=\"oW(this,'pop')\">" . $txt_edit[$_SESSION["lang"]] . "</a>&nbsp;"; // action
             if ($arg_action != 2 && !(!$arg_action && $mtype == "alias") && !($_SESSION["quota_on"] && !$_SESSION["quota_data"]["autoresp_support"])) {
-                $templdata[obj][$ii][actions] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=resp&U=" . $username . "&" . SID . "\" onClick=\"oW2(this,'pop')\">" . $txt_responder[$_SESSION["lang"]] . "</a>&nbsp;"; // action
+                $templdata[obj][$ii][actions] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=resp&U=" . $username . "&" . session_id() . "\" onClick=\"oW2(this,'pop')\">" . $txt_responder[$_SESSION["lang"]] . "</a>&nbsp;"; // action
             }
             if ((($arg_action == 2 && $config_use_settings_with_quota) || $arg_action == 1) && !($_SESSION["quota_on"] && !$_SESSION["quota_data"]["user_quota_support"])) {
-                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=quota&U=" . $username . "&" . SID . "\" onClick=\"oW2(this,'pop')\">" . $txt_settings[$_SESSION["lang"]] . "</a>&nbsp;"; // action
+                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=quota&U=" . $username . "&" . session_id() . "\" onClick=\"oW2(this,'pop')\">" . $txt_settings[$_SESSION["lang"]] . "</a>&nbsp;"; // action
             }
             if ($arg_action) {
-                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=delete&U=" . $username . "&" . SID . "\" onClick=\"oW(this,'pop')\">" . $txt_delete[$_SESSION["lang"]] . "</a>&nbsp;"; // action
+                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=delete&U=" . $username . "&" . session_id() . "\" onClick=\"oW(this,'pop')\">" . $txt_delete[$_SESSION["lang"]] . "</a>&nbsp;"; // action
             } else {
                 // user mode - display the enable/disable button
                 if ($Enabled) {
@@ -903,10 +903,10 @@ function html_display_mailboxes($mboxlist, $arg_action, $arg_start=-1, $arg_howm
                     $tmpaction = "user_enable";
                     $tmptxt = $txt_turn_on_delivery[$_SESSION["lang"]];
                 }
-                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=parse&action=$tmpaction&U=" . $username . "&" . SID . "\" onClick=\"oW(this,'pop')\">" . $tmptxt . "</a>&nbsp;"; // action
+                $templdata[obj][$ii][actions] .=  "&nbsp;&nbsp;<A HREF=\"$script_url?A=parse&action=$tmpaction&U=" . $username . "&" . session_id() . "\" onClick=\"oW(this,'pop')\">" . $tmptxt . "</a>&nbsp;"; // action
             }
             if ($use_spamassassin && !$_SESSION["quota_data"]["spamassassin_use_forbidden"]) {
-                $templdata[obj][$ii][actions] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=spam&U=" . $username . "&" . SID . "\" onClick=\"oW2(this,'pop')\">" . $txt_spamsettings[$_SESSION["lang"]] . "</a>&nbsp;"; // action
+                $templdata[obj][$ii][actions] .= "&nbsp;&nbsp;<A HREF=\"$script_url?A=spam&U=" . $username . "&" . session_id() . "\" onClick=\"oW2(this,'pop')\">" . $txt_spamsettings[$_SESSION["lang"]] . "</a>&nbsp;"; // action
             }
         }
     }
@@ -969,7 +969,7 @@ function html_display_mailboxes($mboxlist, $arg_action, $arg_start=-1, $arg_howm
         }
 
         $templdata["quota_string"] .= $quota_string;
-        $templdata["global_action_and_url"] .= "<A HREF=\"$script_url?A=$tmp_action&" . SID . "\" onClick=\"oW(this,'pop')\">" . $tmp_label . "</a>&nbsp;</TH></TR>";
+        $templdata["global_action_and_url"] .= "<A HREF=\"$script_url?A=$tmp_action&" . session_id() . "\" onClick=\"oW(this,'pop')\">" . $tmp_label . "</a>&nbsp;</TH></TR>";
     }
 
     // new_mailbox/alias_forbidden's support
