@@ -232,7 +232,7 @@ if (!$_SESSION["active"]) {
 
             $_SESSION["active"] = 0;
                     $msg = $txt_login_failed[$_SESSION["lang"]];
-                    $msg .= "<ul><li><a href=\"$script_url?A=login&" . SID . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
+                    $msg .= "<ul><li><a href=\"$script_url?A=login&" . session_id() . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
                     $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
 
             html_head("$program_name Administration");
@@ -254,7 +254,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         session_destroy();
 
             $msg = $txt_session_expired[$_SESSION["lang"]] . "<br><br>";
-                $msg .= "<ul><li><a href=\"$script_url?A=login&" . SID . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script_url?A=login&" . session_id() . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
 
         html_head("$program_name Administration");
@@ -413,7 +413,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
                 // user logged in correctly, but quota/domain info doesn't allow user login.
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script_url?A=login&" . SID . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script_url?A=login&" . session_id() . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -441,7 +441,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         if (!(preg_match("/^[a-zA-Z0-9\_+\.\-]{0,}$/", $_REQUEST["U"]))) {
             html_head("$program_name Administration - Error");
             $msg = "<b>" . $txt_error_invalid_chars_in_username[$_SESSION["lang"]] . "</b><br><br>";
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID. "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id(). "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
             html_end();
@@ -477,7 +477,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 print_r($_SESSION);
                 $msg = $txt_error_quota_expired[$_SESSION["lang"]];
             }
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -516,7 +516,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 print_r($_SESSION);
                 $msg = $txt_error_quota_expired[$_SESSION["lang"]];
             }
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -535,7 +535,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
             html_head("$program_name Administration - Error");
             $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
             html_end();
@@ -547,7 +547,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 html_head("$program_name Administration - Error");
                 $msg = "<b>" . $results . "</b><br><br>";
                 $msg .= "<ul>";
-                $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+                $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
                 html_titlebar($txt_edit[$_SESSION["lang"]], "$msg", 0);
                 html_end();
                 exit();
@@ -575,7 +575,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         if (in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
 
             $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -601,7 +601,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             if (((in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) && $_REQUEST["U"] != "") || $_SESSION["quota_data"]["catchall_use_allowed"] == 0) {
 
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration - Error");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -694,7 +694,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
         } else {
             $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg ,0);
@@ -771,7 +771,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
         } else {
             $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -799,7 +799,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         } else {
 
             $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-            $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_head("$program_name Administration - Error");
             html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -821,7 +821,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration - Error");
             $msg = "<b>" . $txt_error_no_username[$_SESSION["lang"]] . "</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
             $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
             html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
             html_end();
@@ -876,7 +876,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
                 html_head("$program_name Administration - Error");
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
                 html_end();
@@ -888,7 +888,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 html_head("$program_name Administration - Error");
                 $msg = "<b>" . $txt_error_pw_not_same[$_SESSION["lang"]] . "</b><br><br>";
                 $msg .= "<ul>";
-                $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
                 html_end();
@@ -900,7 +900,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                     html_head("$program_name Administration - Error");
                     $msg = "<b>" . $results . "</b><br><br>";
                     $msg .= "<ul>";
-                    $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                    $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                     html_titlebar($txt_edit[$_SESSION["lang"]], "$msg", 0);
                     html_end();
                     exit();
@@ -953,7 +953,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             $msg = "<b>" . $results . "</b><br><br>";
             $msg .= "$enabled_msg<br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_edit[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -970,7 +970,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             if (in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
                 html_head("$program_name Administration - Error");
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg ,0);
                 html_end();
@@ -989,7 +989,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 } else {
                     $msg .= $txt_error_quota_expired[$_SESSION["lang"]];
                 }
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -1002,7 +1002,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 html_head("$program_name Administration - Error");
                 $msg = "<b>" . $txt_error_pw_not_same[$_SESSION["lang"]] . "</b><br><br>";
                 $msg .= "<ul>";
-                $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
                 html_end();
@@ -1013,7 +1013,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 html_head("$program_name Administration - Error");
                 $msg = "<b>" . $txt_error_pw_needed[$_SESSION["lang"]] . "</b><br><br>";
                 $msg .= "<ul>";
-                $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
                 html_end();
@@ -1027,7 +1027,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                 html_head("$program_name Administration - Error");
                 $msg = "<b>" . $txt_error_fwd_needed[$_SESSION["lang"]] . "</b><br><br>";
                 $msg .= "<ul>";
-                $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" .
+                $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" .
                 $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], "$msg", 0);
@@ -1075,7 +1075,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>" . $results . "</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_edit[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1088,7 +1088,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
 
                 html_head("$program_name Administration - Error");
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
                 html_end();
@@ -1100,7 +1100,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
                     html_head("$program_name Administration - Error");
                     $msg = "<b>" . $results . "</b><br><br>";
                     $msg .= "<ul>";
-                    $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
+                    $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]]  .  "</a>\n";
                     html_titlebar($txt_edit[$_SESSION["lang"]], "$msg",0);
                     html_end();
                     exit();
@@ -1140,7 +1140,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>" . $results1 . "</b><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_delete[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1153,7 +1153,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             if ($_SESSION["quota_on"] && !$_SESSION["quota_data"]["autoresp_support"]) {
                 html_head("$program_name Administration - Error");
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
                 html_end();
@@ -1191,7 +1191,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>" . $results . "</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_delete[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1204,7 +1204,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             if (!$use_spamassassin && !$_SESSION["quota_data"]["spamassassin_use_forbidden"]) {
                 html_head("$program_name Administration - Error");
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
                 html_end();
@@ -1287,7 +1287,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>Anti-Spam setup saved!</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_spamsettings[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1299,7 +1299,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             // if quota support is off, show error
             if (($_SESSION["quota_on"] && !$_SESSION["quota_data"]["user_quota_support"]) || in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration - Error");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -1321,7 +1321,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>" . $results . "</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_delete[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1333,7 +1333,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             // if quota & settings support is off, show error
             if (($_SESSION["quota_on"] && !$_SESSION["quota_data"]["user_quota_support"]) || in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration - Error");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -1356,7 +1356,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             $msg = "<b>" . $results . "</b><br><br>";
             $msg .= "$enabled_msg<br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_delete[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1366,7 +1366,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         if ($_REQUEST["action"] == "catchall_ok") {
             if (in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration - Error");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -1388,7 +1388,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             $msg .= "<b>" . $results2 . "</b><br>";
             $msg .= "<b>" . $results3 . "</b><br><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_catchall[$_SESSION["lang"]], "$msg", 0);
             html_end();
             exit();
@@ -1398,7 +1398,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
         if ($_REQUEST["action"] == "catchall_remove_ok") {
             if (in_array($_REQUEST["U"], $readonly_accounts_list) || in_array($_REQUEST["U"], $system_accounts_list)) {
                 $msg = $txt_error_not_allowed[$_SESSION["lang"]];
-                $msg .= "<ul><li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+                $msg .= "<ul><li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
                 $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
                 html_head("$program_name Administration - Error");
                 html_titlebar($txt_error[$_SESSION["lang"]], $msg, 0);
@@ -1412,7 +1412,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
             html_head("$program_name Administration");
             $msg = "<b>" . $results1 . "</b><br>";
             $msg .= "<ul>";
-            $msg .= "<li><a href=\"$script?A=menu&" . SID . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
+            $msg .= "<li><a href=\"$script?A=menu&" . session_id() . "\" onClick=\"return gO(this,true)\">" . $txt_menu[$_SESSION["lang"]] . "</a>\n";
             html_titlebar($txt_remove_catchall[$_SESSION["lang"]], "$msg",0);
             html_end();
             exit();
@@ -1424,7 +1424,7 @@ if ($_SESSION["active"] == 1) {    // active=1 -> user logged in
     //
     if ($_REQUEST["A"] == "logout") {
         $msg = $txt_goodbye[$_SESSION["lang"]];
-        $msg .= "<ul><li><a href=\"$script_url?A=login&setlang=" . $_SESSION["lang"] . "&" . SID . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
+        $msg .= "<ul><li><a href=\"$script_url?A=login&setlang=" . $_SESSION["lang"] . "&" . session_id() . "\">" . $txt_login_again[$_SESSION["lang"]] . "</a>\n";
         $msg .= "<li><a href=\"mailto:" . $sysadmin_mail. "\">" . $txt_mail_sysadmin[$_SESSION["lang"]] . "</a>\n</ul>";
 
         $_SESSION["active"] = 0;
